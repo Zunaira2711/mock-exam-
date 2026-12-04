@@ -15,7 +15,8 @@ import 'features/posts/presentation/cubit/posts_cubit.dart';
 import 'features/posts/presentation/pages/create_post_page.dart';
 import 'features/posts/presentation/pages/posts_page.dart';
 
-
+/// Composition root: receives repository implementations from main.dart
+/// so nothing below this point depends on Firebase directly.
 class LostFoundApp extends StatelessWidget {
   const LostFoundApp({
     super.key,
