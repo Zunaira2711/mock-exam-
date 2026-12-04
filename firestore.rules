@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /posts/{postId} {
+      // Any signed-in student can read posts.
+      allow read: if signedIn();
+
+      // Create only as yourself, and only as an open, unclaimed post.
+      allow create: if signedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.claimedBy == null
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0;
+
+      allow update: if signedIn() && (
+        // 1) The author edits their own post's text fields only.
+        (resource.data.authorId == request.auth.uid
+          && changed().hasOnly(['title', 'description', 'category', 'location', 'type']))
+        ||
+        // 2) Someone else claims an OPEN post for themselves.
+        (resource.data.status == 'open'
+          && resource.data.authorId != request.auth.uid
+          && request.resource.data.status == 'claimed'
+          && request.resource.data.claimedBy == request.auth.uid
+          && changed().hasOnly(['status', 'claimedBy', 'claimedAt']))
+      );
+
+      // Only the author can delete.
+      allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "718623200634",
+    "project_id": "mock-exam-31649",
+    "storage_bucket": "mock-exam-31649.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:718623200634:android:1a04c09e5d5665a75172c3",
+        "android_client_info": {
+          "package_name": "pk.edu.iba.lost_found"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAA_pza5SvIlHmJ8zGyjhNrIPjz0TH330c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
